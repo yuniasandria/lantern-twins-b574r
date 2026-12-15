@@ -1,0 +1,76 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #14102a;
+  color: #fff6e0;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex; justify-content: center; align-items: flex-start;
+}
+#app { width: 1280px; max-width: 100vw; padding: 10px 16px 6px; }
+#hud {
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(180deg, #2b1e52, #20153f);
+  border: 2px solid #ffb340; border-radius: 14px;
+  padding: 8px 14px; margin-bottom: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.45);
+}
+#brand { font-size: 19px; font-weight: 900; letter-spacing: 1px; color: #ffd166; white-space: nowrap; }
+#sceneLabel { font-size: 14px; font-weight: 700; color: #cdbcf5; white-space: nowrap; }
+#counter {
+  font-size: 25px; font-weight: 900; letter-spacing: 1px; color: #ffffff;
+  background: #d90429; border-radius: 10px; padding: 2px 12px; white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,.35);
+}
+#timerWrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 120px; }
+#timerBar {
+  flex: 1; height: 18px; background: #120b2b; border: 2px solid #8d7fc9;
+  border-radius: 10px; overflow: hidden;
+}
+#timerFill { height: 100%; width: 60%; background: linear-gradient(90deg, #ffb340, #ffd166); transition: width .2s linear; }
+#timerFill.low { background: linear-gradient(90deg, #d90429, #ff5964); }
+#timerText { font-size: 20px; font-weight: 900; min-width: 50px; color: #ffd166; }
+#timerText.low { color: #ff5964; }
+#streak { font-size: 17px; font-weight: 900; color: #ffb340; white-space: nowrap; }
+#hud button {
+  font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  background: #3a2a6b; color: #fff6e0; border: 2px solid #8d7fc9;
+  border-radius: 10px; padding: 5px 9px; white-space: nowrap;
+}
+#hud button:hover { background: #4c3790; border-color: #ffd166; }
+#hud button.on { background: #ffb340; color: #2b1e52; border-color: #fff6e0; }
+#stage { position: relative; }
+#cv {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  border: 3px solid #ffb340; background: #1d1440; cursor: crosshair;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(16, 10, 38, .55); border-radius: 14px;
+}
+#overlay.hidden { display: none; }
+.panel {
+  background: linear-gradient(180deg, #2e2060, #1e1445);
+  border: 3px solid #ffd166; border-radius: 18px; padding: 26px 34px;
+  text-align: center; box-shadow: 0 14px 44px rgba(0,0,0,.6); max-width: 92%;
+}
+.panel h1 { font-size: 40px; color: #ffd166; letter-spacing: 1px; margin-bottom: 6px; }
+.panel h2 { font-size: 30px; color: #ffd166; margin-bottom: 10px; }
+.panel p { font-size: 19px; line-height: 1.45; color: #efe6ff; }
+.panel .stars { font-size: 54px; letter-spacing: 8px; margin: 8px 0; }
+.panel .big {
+  font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; margin: 14px 6px 2px;
+  background: #d90429; color: #fff; border: 3px solid #ffd166; border-radius: 12px; padding: 10px 26px;
+}
+.panel .big:hover { background: #f72545; }
+.mapGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+.mapCard {
+  font: inherit; cursor: pointer; text-align: left; border-radius: 12px; padding: 12px 14px;
+  background: #382a6e; color: #fff6e0; border: 2px solid #8d7fc9;
+}
+.mapCard:hover { border-color: #ffd166; background: #463689; }
+.mapCard .nm { font-size: 19px; font-weight: 900; }
+.mapCard .meta { font-size: 15px; color: #cdbcf5; margin-top: 3px; }
+.mapCard .st { font-size: 18px; color: #ffd166; margin-top: 3px; letter-spacing: 2px; }
+#foot { text-align: center; font-size: 16px; color: #cdbcf5; padding: 8px 0 4px; }
+#foot b { color: #ffd166; }

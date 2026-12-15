@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWINLANTERN — spot the planted lies</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">🏮 TWINLANTERN</div>
+    <div id="sceneLabel">Night Market · Easy</div>
+    <div id="counter">FOUND 4/9 · 5 LEFT</div>
+    <div id="timerWrap">
+      <div id="timerBar"><div id="timerFill"></div></div>
+      <div id="timerText">79s</div>
+    </div>
+    <div id="streak">🔥 ×0</div>
+    <button id="hintBtn" title="Hint (H)">💡 Hint ×3</button>
+    <button id="relaxBtn" title="Toggle relaxed no-timer mode">🌙 Relax</button>
+    <button id="mapBtn" title="Scene map (Esc)">🗺 Scenes</button>
+  </header>
+  <div id="stage">
+    <canvas id="cv" width="1248" height="574"></canvas>
+    <div id="overlay" class="hidden"></div>
+  </div>
+  <footer id="foot">
+    Click a difference on <b>either</b> panel — both twins get ringed.
+    A misclick burns <b>5 seconds</b>. Keys: arrows move the lens, Enter marks,
+    H hint, R restart, Esc scene map.
+  </footer>
+</div>
+<script src="js/scenes.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/state.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
