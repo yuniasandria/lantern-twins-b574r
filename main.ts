@@ -1,7 +1,13 @@
-// TWINLANTERN hand-in (Node 22, standard library only): copies game/ and
-// screenshots/ beside this file to /output (MAKEFUN_OUTPUT_DIR outside the
-// grader) and writes /output/dossier.json with the vendored make.fun library.
-// Local test: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// TWINLANTERN hand-in.
+//
+// Copies the finished game (and its screenshots, when present) into the
+// output directory the grader provides, then writes dossier.json there so
+// the entry can be scored. Everything is Node 22 standard library only.
+//
+// Local check:
+//   MAKEFUN_OUTPUT_DIR=out node main.ts
+// then inspect out/dossier.json and out/game/.
+
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,13 +18,14 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
-mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+
+const shotsOut = join(out, 'screenshots');
+mkdirSync(shotsOut, { recursive: true });
+const shotsIn = join(here, 'screenshots');
+if (existsSync(shotsIn)) {
+  cpSync(shotsIn, shotsOut, { recursive: true });
 }
 
-// The scorer's caps: text_max_bytes shapes the dossier bytes; the rest refuse
-// an entry the scorer would refuse.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -26,5 +33,6 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('TWINLANTERN hand-in written to ' + out);
+console.log(`dossier written to ${join(out, 'dossier.json')}`);
