@@ -1,24 +1,30 @@
-// Hand-in entry: copy game/ + screenshots/ to the output dir and write
-// dossier.json via the vendored kit helper (added unmodified at finalize).
-import { cpSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { buildDossier } from "./vendor/makefun-game.ts";
+// TWINLANTERN hand-in (Node 22, standard library only): copies game/ and
+// screenshots/ beside this file to /output (MAKEFUN_OUTPUT_DIR outside the
+// grader) and writes /output/dossier.json with the vendored make.fun library.
+// Local test: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
 
-const root = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const gameDir = join(root, "game");
-const screenshotsDir = join(root, "screenshots");
+const here = fileURLToPath(new URL('.', import.meta.url));
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(outDir, { recursive: true });
-cpSync(gameDir, join(outDir, "game"), { recursive: true });
-if (existsSync(screenshotsDir)) {
-  cpSync(screenshotsDir, join(outDir, "screenshots"), { recursive: true });
+mkdirSync(out, { recursive: true });
+cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
+mkdirSync(join(out, 'screenshots'), { recursive: true });
+if (existsSync(join(here, 'screenshots'))) {
+  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
 
-const dossier = await buildDossier({ gameDir, screenshotsDir, outDir });
-if (dossier !== undefined && dossier !== null) {
-  const text = typeof dossier === "string" ? dossier : JSON.stringify(dossier);
-  writeFileSync(join(outDir, "dossier.json"), text);
-}
-console.log("TWINLANTERN hand-in written to " + outDir);
+// The scorer's caps: text_max_bytes shapes the dossier bytes; the rest refuse
+// an entry the scorer would refuse.
+const caps: DossierCaps = {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+};
+writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+console.log('TWINLANTERN hand-in written to ' + out);
